@@ -1,0 +1,8 @@
+* [[Home]]
+* [[Basic configuration]]
+* [[Example CMIS queries]]
+* [[How to use a different icon font]]
+* [[How to use bitmap icons]]
+* [[How to customise the results view]]
+* [[How to customise action buttons]]
+* [[Translations]]
