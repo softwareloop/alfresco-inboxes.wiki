@@ -1,5 +1,5 @@
 Alfresco-inboxes already includes the really nice ZURB Foundation icons, but if
-you want to use another icon set, in this post you'll find how to do it.
+you want to use another icon set, this pages explains how to do it.
 
 We'll use Font Awesome as an example and here is a screenshot of what we want to
 achieve:
@@ -59,8 +59,8 @@ Most of the configuration of alfresco-inboxes is done in the
 `inboxes.get.config.xml` file located under
 `src/main/amp/config/alfresco/web-extension/site-webscripts/softwareloop/inboxes/`.
 
-In a previous post I explained how to
-[customise the inbox](http://softwareloop.com/alfresco-inboxes-basic-configuration/)
+A previous page explained how to
+[customise the inbox](Basic-configuration)
 icons using the `iconClass` attribute. For example one of the standard inboxes
 is configured like this:
 
@@ -79,7 +79,7 @@ definition has to be changed accordingly:
 Feel free to browse [Font Awesome's icon catalogue](http://fortawesome.github.io/Font-Awesome/icons/)
 and choose the ones you like best.
 
-To reproduce the screenshot at the beginning of this post, you can use this
+To reproduce the screenshot at the beginning of this page, you can use this
 sample `inboxes.get.config.xml`:
 
 ```xml
@@ -162,5 +162,5 @@ sample `inboxes.get.config.xml`:
 Icons are small details that cost little in terms of customisation effort but
 give a lot in terms of the final polished look of a webapp.
 
-In the [next post](How-to-use-bitmap-icons) I show how to use good old bitmap icons and, while at it, how
-to customise an Aikau component.
+[Another page](How-to-use-bitmap-icons) shows how to use good old bitmap icons
+and, while at it, how to customise an Aikau component.

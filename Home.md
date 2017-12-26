@@ -1,7 +1,9 @@
 # Inbox plugin for Alfresco using the Aikau framework
 
+## Background 
+
 Over the past year, Alfresco has 
-[introduced a new framework called Aikau](http://blogs.alfresco.com/wp/developer/2014/02/26/introducing-aikau/)
+[introduced a new framework called Aikau](https://docs.alfresco.com/5.0/concepts/aikau-intro.html)
 for UI development in Share. While it has just begun to appear in version 4.2.x
 and in the current 5.0.x, the new framework shows a clear direction: to have a
 rich set of components that can be composed, extended and overridden to create
@@ -15,9 +17,6 @@ Aikau gives developers significant advantages:
 * last but not least, the facility to create general-purpose plugins that can
   be further customised down the line by other developers based on more specific
   requirements.
-
-Here I'm presenting my first plugin for this new framework (BTW, my first
-Alfresco plugin on this blog).
 
 ## Enter alfresco-inboxes
 
@@ -47,7 +46,7 @@ tree-like structure. An inbox is more like a view across the repository that can
 draw from many folder. At its core, an inbox is defined by a
 [CMIS query](https://wiki.alfresco.com/wiki/CMIS_Query_Language).
 
-My alfresco-inboxes plugin provides a page to manage inboxes easily. You, as a
+The alfresco-inboxes plugin provides a page to manage inboxes easily. You, as a
 developer of document management solutions, can customise the inbox definitions
 based on your content models, workflows and requirements.
 
@@ -94,14 +93,14 @@ other actions that are more relevant.
 ## Translations
 
 The plugin supports internationalisation (i18n). Out of the box, it includes
-English and Italian, but other languages can be added.
+English, Italian, and Brazilian Portuguese. Other languages can be added.
 
 ![alfresco-inboxes for Alfresco Aikau - i18n example in Italian](images/home/i18n.png)
 
 ## Downloading and testing the plugin
 
 If you have an existing Alfresco installation running at http://localhost:8080/
-and you are familiar with maven, the easiest way to test the plugin is to
+and you are familiar with Maven, the easiest way to test the plugin is to
 [download the source code](https://github.com/softwareloop/alfresco-inboxes/archive/v1.4.zip),
 uncompress the zip archive, then from a command line run:
 

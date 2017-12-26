@@ -1,15 +1,15 @@
-The previous post left us with a customised view for `owd:dossier` objects,
+The [previous page](How-to-customise-the-results-view) left us with a customised view for `owd:dossier` objects,
 but with the buttons still performing the default stub action.
 
-In this post I'm going to connect the buttons to actions that actually change a
+This page will show how to connect the buttons to actions that actually change a
 dossier's status. Clicking on the "Mark active" button will change the status to
 Active, clicking on "Mark retired" will change the status to Retired. Simple as
 that.
 
 ![Customised action buttons in alfresco-inboxes](images/customise-action-buttons/action-buttons.png)
 
-To implement the status change, I'm going to use a CMIS update call – I'm also
-going to explain why this approach and the possible alternatives.
+To implement the status change, we're going to use a CMIS update call. We're also
+going to see why this approach and the possible alternatives.
 
 ## How buttons are connected to events
 
@@ -43,7 +43,7 @@ Here we're only interested in the result of this html fragment: when the
 ## The event handlers
 
 The component is the `Dossier.js` we discussed in the 
-[previous post](How-to-customise-the-results-view).
+[previous page](How-to-customise-the-results-view).
 The two event handler functions are shown below:
 
 ```javascript
@@ -124,5 +124,4 @@ information, sometimes less, sometimes more or less depending on the task at
 hand.
 
 Alfresco-inboxes makes customisations of presentation and actions very simple
-and accessible to most developers as hopefully this post and the previous one
-have demonstrated.
+and accessible to most developers as hopefully this page has demonstrated.

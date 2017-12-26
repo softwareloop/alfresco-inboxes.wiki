@@ -1,16 +1,18 @@
 Alfresco-inboxes uses a number of labels (for group and inbox names, metadata
-information and buttons) all of which are internationalised. English and Italian
-are supported out of the box. In this post I explain how to add support for
+information and buttons) all of which are internationalised. English, Italian,
+and Brazilian Portuguese
+are supported out of the box. This page explains how to add support for
 other languages.
 
 
 ## The messages.properties file
 
-Locate the src/main/amp/web/js/softwareloop/inboxes/i18n/ folder in the source
-distribution. The folder contains two files:
+Locate the `src/main/amp/web/js/softwareloop/inboxes/i18n/` folder in the source
+distribution. The folder contains three files:
 
 * messages.properties : for the default language, i.e. English
 * messages_it.properties : for Italian
+* messages_pt_BR.properties : for Brazilian Portuguese
 
 To add support for another language, copy "messages.properties" to a new file
 called "messages_xx.properties" in the same folder. Instead of "xx", use the two

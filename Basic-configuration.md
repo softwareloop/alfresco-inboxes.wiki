@@ -1,5 +1,5 @@
 Alfresco-inboxes is an Alfresco plugin that provides an inbox view inside Share,
-implemented using the new Aikau framework. In this post I'll explain how to
+implemented using the new Aikau framework. This page explains how to
 customise it using the configuration file `inboxes.get.config.xml`.
 
 ## What can be configured
@@ -86,14 +86,14 @@ start from scratch with a minimal configuration:
 </inboxes>
 ```
 
-Save the file, [refresh the web scripts](http://localhost:8080/share/page/index),
+Save the file, [refresh the web scripts](http://localhost:8080/share/service/index),
 reload the page. You should now see the new configuration applied:
 
 ![Two groups of inboxes](images/basic-configuration/inboxes-1.png)
 
 
-The id attribute is used as the group/inbox title. In a later post I'll explain
-how to translate the titles in different languages using i18n.
+The id attribute is used as the group/inbox title. The [[Translations]] page
+explains how to translate the titles in other languages using i18n.
 
 The inbox counter currently displays an "ERR" value, which prompts us to move on
 to the next configuration step.
@@ -131,7 +131,7 @@ an icon that you like and write down its name (e.g. "idea"). Prepend
 "foundicon-" to the name (e.g. "foundicon-idea") – this will be the value for
 the `iconClass` attribute.
 
-Repeat for all inboxes. This should give you our final `inboxes.get.config.xml`:
+Repeat for all inboxes. This should give you the final `inboxes.get.config.xml`:
 
 ```xml
 <inboxes>
@@ -166,7 +166,7 @@ Repeat for all inboxes. This should give you our final `inboxes.get.config.xml`:
 </inboxes>
 ```
 
-Save, refresh web scripts, reload the page, and... TA-DA! a fully configured set
+Save, refresh the web scripts, reload the page, and... TA-DA! a fully configured set
 of inboxes:
 
 ![Inboxes with icon, counter and results](images/basic-configuration/inboxes-3.png)
@@ -174,9 +174,8 @@ of inboxes:
 
 ## Further readings
 
-A post on [example CMIS queries](http://softwareloop.com/alfresco-inboxes-example-cmis-queries/).
+More [example CMIS queries](Example-CMIS-queries).
 
-If you're now familiar with CMIS, I recommend you experiment with it using
+If you're not familiar with CMIS, you can experiment with it using
 Alfresco's [node browser](http://localhost:8080/share/page/console/admin-console/node-browser)
-which is available on all installations if you log in
-as an administrator.
+which is available on all installations if you log in as an administrator.

@@ -1,11 +1,3 @@
-In a previous post I've shown
-[how to use a different icon font](How-to-use-a-different-icon-font).
-In this post I'm going to show how to use bitmap icons.
-
-This time however, I'll have to customise one of my Dojo/Aikau components,
-something more interesting and more useful to lay the ground for the deeper
-customisations I'm going to present in the future.
-
 To start, let's see a screenshot of what we want to achieve:
 
 ![alfresco-inboxes using the Famfamfam Silk bitmap icons](images/bitmap-icons/bitmap-icons.png)
@@ -48,7 +40,7 @@ The structure of the html is simple:
         * a title span
         
 The icon element implemented as an i element with a css class is the typical
-approach used by icon fonts. To use bitmap icons we're going to replace i with
+approach used by icon fonts. To use bitmap icons we're going to replace it with
 a plain img element. To do so, copy `Inbox.html` to a new file `BitmapInbox.html`
 in the same directory, and populate it with the following content:
 
@@ -75,9 +67,7 @@ component, there are two approaches that can be taken: one is to modify the
 component's code directly, the other is to extend the standard component by
 creating a new one.
 
-I advocate the latter approach to increase encapsulation, separation and re-use,
-and I believe that Dojo and the Aikau framework were designed with this an mind
-too.
+The latter approach is arguably better to increase encapsulation, separation, and re-use.
 
 So create a file called `BitmapInbox.js` in the same directory as `Inbox.js` and
 start with the following content:
@@ -166,7 +156,7 @@ by `this.iconClass` where `iconClass` is one of the attributes in
 
 Locate the `inboxes.get.config.xml` file in
 `src/main/amp/config/alfresco/web-extension/site-webscripts/softwareloop/inboxes/`.
-This is the main web script configuration, as explained in a previous post.
+This is the main web script configuration, as explained in a previous page.
 
 In the file, an inbox definition may look like this:
 
@@ -182,7 +172,7 @@ meaning, i.e. to indicate the name of an icon image. For example:
 <inbox id="drafts" iconClass="attach.png">
 ```
 
-For the list of available icons browse the contents of:
+For the list of available icons, browse the contents of:
 `src/main/amp/web/components/softwareloop/inboxes/famfamfam_silk_icons_v013/icons/`
 
 ## Step 5: reference the new component
@@ -191,7 +181,7 @@ The BitmapInbox component is in place but nobody is using it yet. We need to
 make the alfresco-inboxes plugin aware of the new component so it can be used
 instead of the default Inbox.
 
-Fortunately, alfresco-inboxes supports this sort of extension through the
+Alfresco-inboxes supports this sort of extension through the
 inboxClass attribute:
 
 ```xml
@@ -351,7 +341,7 @@ pattern that has broad applicability:
 * let the framework know about the new component.
 
 The pattern will prove useful to customise the inbox results on the right side
-of the plugin's page as discussed in this [other post](How-to-customise-the-results-view).
+of the plugin's page as discussed in this [other page](How-to-customise-the-results-view).
 
 ## References
 

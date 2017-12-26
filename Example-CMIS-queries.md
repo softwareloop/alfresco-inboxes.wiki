@@ -1,22 +1,21 @@
-If you've read my previous post on
-[configuring alfresco-inboxes](Basic-configuration),
+After reading about the 
+[basic configuration](Basic-configuration),
 you may have
 wondered if a CMIS query can only retrieve documents from a given folder. If
-this was the case, you could forget about my inbox plugin and stick to the
+this was the case, you could forget about the alfresco-inbox plugin and stick to the
 standard document library. After all, Share's document library is a great tool
 to explore folders.
 
-Luckily CMIS queries are much more powerful as I'm going to demonstrate in this
-post through a series of examples. CMIS queries can run across the folder
+Luckily, CMIS queries are much more powerful, as this page will demonstrate 
+through a series of examples. CMIS queries can run across the folder
 structure, retrieving documents from any part of the repository based on
 document type and attributes.
 
 ## Install a custom content model
 
-Before I begin with the examples, I have to say that CMIS queries show their
-best when the repository is full of interesting content models. To use a content
-model that both you and I can refer to, I've installed Alfresco Workdesk, which
-includes a basic HR content model.
+CMIS queries show their best when the repository is full of interesting
+content models. To follow this page, it is advisable to install
+Alfresco Workdesk, which includes a basic HR content model.
 
 Download [Alfresco Workdesk community 4.2.0-2014-06-30](http://wiki.alfresco.com/wiki/Community_file_list_5.0.a),
 unzip the file and follow
@@ -81,8 +80,8 @@ In the previous query, user ‘mjackson' is hard-wired. This is not very useful.
 Generally you want to filter by the user that is currently logged in, so you can
 implement the idea of "My documents" or "Documents for my approval".
 
-CMIS does not have a syntax to indicate the currently logged in user, but in
-alfresco-inboxes I've implemented parameterised queries. Parameters are enclosed
+CMIS does not have a syntax to indicate the currently logged-in user, so
+alfresco-inboxes implements it via parameterised queries. Parameters are enclosed
 in brackets. `userName` is the parameter for the currently logged in user:
 
 ```sql
@@ -171,7 +170,7 @@ Create an `inboxes.get.config.xml` file with the following content:
 </inboxes>
 ```
 
-Place it to your alfresco-inboxes installation, refresh the web script and
+Place it into your alfresco-inboxes installation, refresh the web script and
 reload the plugin's page.
 
 Results may vary depending on your repository's content but you should see

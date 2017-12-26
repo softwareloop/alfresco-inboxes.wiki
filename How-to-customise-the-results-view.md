@@ -1,4 +1,4 @@
-In a [previous post](Example-CMIS-queries) I've shown how alfresco-inboxes can
+A [previous page](Example-CMIS-queries) has shown how alfresco-inboxes can
 be used to run CMIS
 queries against a custom content model. One of the queries was
 `SELECT * FROM owd:dossier` and produced the following visual result:
@@ -25,7 +25,7 @@ Specifically the results view has the following problems/limitations:
 * the approve/reject actions need to be contextualised to the dossier status
   workflow.
 
-To summarise, here is a screenshot of what this post will try to achieve:
+To summarise, here is a screenshot of what this page will try to achieve:
 
 ![alfresco-inboxes: dossier view after customisations](images/customise-results-view/dossiers-after.png)
 
@@ -449,12 +449,13 @@ for a custom content model.
 
 ## Conclusions
 
-This post has shown how to customise alfresco-inboxes results view so that it
+This page has shown how to customise alfresco-inboxes results view so that it
 exposes the richness of an underlying custom content type, like the owd:dossier
 of the example. It also shows that the view can be made visually gratifying and
 customised even in its finest details.
 
-In the [next post](How-to-customise-action-buttons) I revise the Dossier component, this time focusing on the two
+The [next page](How-to-customise-action-buttons) revises the Dossier component,
+this time focusing on the two
 action buttons, which still need to be backed-up by useful action
 implementations. This will also be an opportunity to learn how to update
 Alfresco's objects via CMIS.
