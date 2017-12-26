@@ -1,5 +1,5 @@
 If you've read my previous post on
-[configuring alfresco-inboxes](http://softwareloop.com/alfresco-inboxes-basic-configuration/),
+[configuring alfresco-inboxes](Basic-configuration),
 you may have
 wondered if a CMIS query can only retrieve documents from a given folder. If
 this was the case, you could forget about my inbox plugin and stick to the

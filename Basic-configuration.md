@@ -1,6 +1,6 @@
 Alfresco-inboxes is an Alfresco plugin that provides an inbox view inside Share,
 implemented using the new Aikau framework. In this post I'll explain how to
-customise it using the configuration file inboxes.get.config.xml.
+customise it using the configuration file `inboxes.get.config.xml`.
 
 ## What can be configured
 
@@ -42,9 +42,9 @@ on the "Refresh Web Scripts" button.
 
 The XML structure is the following:
 
-* a root inboxes element contains one or more group elements
-* a group element contains one or more inbox elements
-* an inbox element contains exactly one query element
+* a root `inboxes` element contains one or more `group` elements
+* a `group` element contains one or more `inbox` elements
+* an `inbox` element contains exactly one `query` element
 
 ```xml
 <inboxes>

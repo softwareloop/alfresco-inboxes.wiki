@@ -1,5 +1,5 @@
 In a previous post I've shown
-[how to use a different icon font](How-to-use-a-different-icon-font.md).
+[how to use a different icon font](How-to-use-a-different-icon-font).
 In this post I'm going to show how to use bitmap icons.
 
 This time however, I'll have to customise one of my Dojo/Aikau components,
@@ -209,12 +209,136 @@ icons through the custom BitmapInbox we just created.
 
 ## Summary of the customised files
 
-[This Gist](https://gist.github.com/softwareloop/9eea06c1925f6e06eaa4)
-contains all the customised files:
+BitmapInbox.html:
 
-* [BitmapInbox.html](https://gist.githubusercontent.com/softwareloop/9eea06c1925f6e06eaa4/raw/565c66b0b573c91be4cf5639f0d4b199a9c10764/BitmapInbox.html)
-* [BitmapInbox.js](https://gist.githubusercontent.com/softwareloop/9eea06c1925f6e06eaa4/raw/a8b9328b2844cefa8096ca08b4b5fb0f5440db9c/BitmapInbox.js)
-* [inboxes.get.config.xml](https://gist.githubusercontent.com/softwareloop/9eea06c1925f6e06eaa4/raw/c74b9b08f8ca6e726f205f10f929da590947e55e/inboxes.get.config.xml)
+```html
+<div class="inboxes-inbox"
+     data-dojo-attach-event="click:clickHandler">
+    <div class="inboxes-inbox-counter" data-dojo-attach-point="counterNode">&nbsp;</div>
+    <div class="inboxes-inbox-text">
+        <img src="${absoluteIconPath}" style="vertical-align: bottom"/>
+        <span class="inboxes-inbox-title">${title}</span>
+    </div>
+</div>
+```
+
+BitmapInbox.js:
+
+```javascript
+define([
+    'dojo/_base/declare',
+    'dojo/_base/lang',
+    './Inbox',
+    'dojo/text!./templates/BitmapInbox.html'
+], function (declare, lang, Inbox, template) {
+    return declare([Inbox], {
+        templateString: template,
+
+        postMixInProperties: function () {
+            this.inherited(arguments);
+            this.absoluteIconPath = lang.replace(
+                "{urlRescontext}components/softwareloop/inboxes/famfamfam_silk_icons_v013/icons/{iconPath}",
+                {
+                    urlRescontext: Alfresco.constants.URL_RESCONTEXT,
+                    iconPath: this.iconClass
+                }
+            );
+        }
+
+    });
+});
+```
+
+Inbox.html:
+
+```html
+<div class="inboxes-inbox"
+     data-dojo-attach-event="click:clickHandler">
+    <div class="inboxes-inbox-counter" data-dojo-attach-point="counterNode">&nbsp;</div>
+    <div class="inboxes-inbox-text">
+        <i class="inboxes-inbox-icon ${iconClass}"></i>
+        <span class="inboxes-inbox-title">${title}</span>
+    </div>
+</div>
+```
+
+inboxes.get.config.xml:
+
+```xml
+<inboxes>
+    <group id="my-documents">
+        <inbox id="drafts" iconClass="attach.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.* 
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE contains(d, 'PATH:"/app:company_home/st:sites/cm:swsdp/cm:documentLibrary/cm:Meeting_x0020_Notes/*"')
+            ]]></query>
+        </inbox>
+        <inbox id="for-my-approval" iconClass="accept.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.*
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE contains(d, 'PATH:"/app:company_home/st:sites/cm:swsdp/cm:documentLibrary/cm:Budget_x0020_Files/cm:Invoices/*"')
+            ]]></query>
+        </inbox>
+        <inbox id="overdue" iconClass="clock.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.*
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE contains(d, 'PATH:"/app:company_home/st:sites/cm:swsdp/cm:documentLibrary/cm:Agency_x0020_Files/cm:Contracts/*"')
+            ]]></query>
+        </inbox>
+        <inbox id="high-priority" iconClass="flag_red.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.*
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE contains(d, 'PATH:"/app:company_home/st:sites/cm:swsdp/cm:documentLibrary/cm:Agency_x0020_Files/cm:Mock-Ups/*"')
+            ]]></query>
+        </inbox>
+    </group>
+    <group id="archive">
+        <inbox id="invoices" iconClass="page.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.*
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE d.cmis:objectTypeId='cmis:document'
+            AND d.cmis:createdBy = 'mjackson'
+            ]]></query>
+        </inbox>
+        <inbox id="purchase-orders" iconClass="arrow_left.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.*
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE d.cmis:objectTypeId='cmis:document'
+            AND d.cmis:createdBy = 'abeecher'
+            ]]></query>
+        </inbox>
+        <inbox id="quotations" iconClass="arrow_right.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.*
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE contains(d, 'PATH:"/app:company_home/st:sites/cm:swsdp/cm:documentLibrary/cm:Presentations/*"')
+            ]]></query>
+        </inbox>
+        <inbox id="marketing-documents" iconClass="world.png" inboxClass="softwareloop/inboxes/BitmapInbox">
+            <query><![CDATA[
+            SELECT d.*, t.*
+            FROM cmis:document AS d
+            JOIN cm:titled AS t on d.cmis:objectId = t.cmis:objectId
+            WHERE contains(d, 'PATH:"/app:company_home/st:sites/cm:swsdp/cm:documentLibrary/cm:Agency_x0020_Files/cm:Images/*"')
+            ]]></query>
+        </inbox>
+    </group>
+</inboxes>
+```
+
 
 ## Conclusions
 
@@ -227,7 +351,7 @@ pattern that has broad applicability:
 * let the framework know about the new component.
 
 The pattern will prove useful to customise the inbox results on the right side
-of the plugin's page as discussed in this other post.
+of the plugin's page as discussed in this [other post](How-to-customise-the-results-view).
 
 ## References
 
